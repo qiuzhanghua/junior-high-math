@@ -176,6 +176,7 @@
   前面两个模型里，平移一个动作就把活干完了。真题往往不是这样：平移负责把线段搬到一起，
   剩下的半程要靠全等、等边三角形或等腰直角三角形收尾。下面三道题出自同一本《构造模型解题》
   （原书第 2、3、4 题，难度两星到三星），第一步都是平移，后面的路各不相同。
+  其中第（二）题给了两种收尾方式：一次旋转，或者一次平移——两法殊途同归，可以对照着读。
 
   === （一）平移出一个等腰直角三角形
 
@@ -284,7 +285,7 @@
     前两个让平移后能凑出全等，直角让平移后立刻得到正方形。
   ]
 
-  === （二）等边三角形配一次旋转
+  === （二）等边三角形配一次搬运：旋转或平移
 
   #example[
     如图，在四边形 $A B C D$ 中，$A C = B D$，$A C$、$B D$ 相交于点 $E$，$angle B E C = 120 degree$，
@@ -326,6 +327,8 @@
   ]
 
   #proof[
+    *解法一（作等边三角形，再绕 $B$ 旋转 $60 degree$）*
+
     *第一步：读出 $A$ 处的三个角。* 因为 $A$、$E$、$C$ 共线，$angle B E C = 120 degree$，故
 
     $ angle A E B = 180 degree - 120 degree = 60 degree. $
@@ -402,7 +405,84 @@
 
     $ D C^2 = A B^2 + A D^2. $
 
-    也就是 $A B^2 + A D^2 = C D^2$，证毕。
+    也就是 $A B^2 + A D^2 = C D^2$。
+
+    #v(0.8em)
+    *解法二（作等边三角形，其余全靠平移）*
+
+    解法一里"搬"的动作做了两次：一次是作等边三角形，一次是把 $triangle A B D$ 绕 $B$ 旋转 $60 degree$。
+    后一次其实可以不转——它只负责造出点 $D'$，使 $B D' = B D = A C$ 且 $angle D B D' = 60 degree$；
+    而这两条用*平移*一样能得到，剩下的全是角的加减，一次旋转都不用。
+
+    *第一步：角度准备。* 与解法一的第一步完全相同：记 $beta = angle A B D$，则
+
+    $ angle A D B = 30 degree - beta, $
+    $ angle B A C = 120 degree - beta, $
+    $ angle D A C = 30 degree + beta. $
+
+    *第二步：等边三角形照旧作。* 以 $A B$ 为边，在 $angle B A D$ 的内部作等边三角形 $A B F$，则
+
+    $ A F = A B, quad angle F A B = 60 degree, $
+
+    $ angle F A D = 150 degree - 60 degree = 90 degree. $
+
+    *第三步：把 $A C$ 平移到 $B D_2$。* 作点 $D_2$，使 $B D_2 parallel A C$、$B D_2 = A C$ 且方向相同
+    （就是把 $A C$ 沿 $A -> B$ 平移：$A$ 落到 $B$，$C$ 落到 $D_2$）。于是
+
+    $ B D_2 = A C = B D. $
+
+    又 $B A$ 与 $A B$ 方向相反、$B D_2$ 与 $A C$ 方向相同，故
+
+    $ angle A B D_2 = 180 degree - angle B A C = 60 degree + beta, $
+
+    而 $angle A B D = beta$，$B D$ 落在 $angle A B D_2$ 的内部，所以
+
+    $ angle D B D_2 = angle A B D_2 - angle A B D = 60 degree. $
+
+    同样地，$B F$ 也落在 $angle A B D_2$ 的内部（因为 $angle A B F = 60 degree$），故
+
+    $ angle F B D_2 = angle A B D_2 - angle A B F = beta = angle A B D. $
+
+    *第四步：一个大全等。* 在 $triangle A B D$ 与 $triangle F B D_2$ 中：
+
+    - $A B = F B$（等边三角形）；
+    - $angle A B D = angle F B D_2$（第三步）；
+    - $B D = B D_2$（$A C = B D$ 与第三步）。
+
+    由 SAS 得
+
+    $ triangle A B D ≅ triangle F B D_2, $
+
+    所以
+
+    $ A D = F D_2, quad angle B D A = angle B D_2 F. $
+
+    *第五步：$triangle B D D_2$ 是等边三角形。* 由 $B D = B D_2$ 与 $angle D B D_2 = 60 degree$ 得
+
+    $ D D_2 = B D = A C, quad angle B D_2 D = 60 degree. $
+
+    *第六步：$angle F D_2 D = angle D A C$。* 由第四步 $angle B D_2 F = angle B D A = 30 degree - beta$，
+    且 $D_2 F$ 落在 $angle B D_2 D$ 的内部，故
+
+    $ angle F D_2 D = 60 degree - (30 degree - beta) = 30 degree + beta = angle D A C. $
+
+    *第七步：又一个全等。* 在 $triangle F D_2 D$ 与 $triangle D A C$ 中：
+
+    - $F D_2 = A D$（第四步）；
+    - $angle F D_2 D = angle D A C$（第六步）；
+    - $D_2 D = A C$（第五步）。
+
+    由 SAS 得
+
+    $ triangle F D_2 D ≅ triangle D A C, $
+
+    所以 $F D = D C$。
+
+    *第八步：勾股定理收尾。* 由第二步 $angle F A D = 90 degree$，在直角三角形 $A F D$ 中
+
+    $ F D^2 = A F^2 + A D^2 = A B^2 + A D^2, $
+
+    代入 $F D = D C$ 即得 $A B^2 + A D^2 = C D^2$，证毕。
   ]
 
   #remark[
@@ -410,7 +490,10 @@
 
     - $angle B E C = 120 degree$ 换成 $angle A E B = 60 degree$，用来算出 $angle B A C = 120 degree - beta$，进而得到 $angle D A C = 60 degree - angle A D B$——这是第五步全等要用的那个角；
     - $angle B A D = 150 degree$ 决定了等边三角形的落点：$150 degree - 60 degree = 90 degree$，直角就是这么来的；
-    - $A C = B D$ 让旋转后的 $B D'$ 与 $A C$ 对上，第五步才有 $D' D = A C$。
+    - $A C = B D$ 让搬过去的 $B D'$（解法二里是 $B D_2$）与 $A C$ 对上，第五步才有 $D' D = A C$。
+
+    顺带一提：解法二造出的 $D_2$ 与解法一的 $D'$ 恰好落在同一个点上——同一个位置，一法靠旋转到达，
+    一法靠平移到达，所以两法可以共用图 4，对照着读能看清"转"和"搬"在这里是同一件事。
 
     想检验自己有没有真的读懂：把 $angle B A D$ 改成 $120 degree$，结论会变成什么？此时 $angle F A D = 60 degree$ 就不再是直角，
     勾股定理那一步要换成余弦定理，$A B^2 + A D^2 = C D^2$ 也就不成立了。
