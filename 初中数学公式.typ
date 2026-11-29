@@ -5,7 +5,6 @@
 #template(
   heading2-align: center,
   equation-numbering: "(1)",
-  text-size: 14pt,
 )[
   === 1. Difference of Squares Formula
   $ a^2 - b^2 = (a + b)(a - b) $

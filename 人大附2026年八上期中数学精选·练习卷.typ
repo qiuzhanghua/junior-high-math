@@ -27,7 +27,7 @@
   = 人大附2026年八上期中数学精选·练习卷
 
   #align(right)[
-    #text(size: 11pt)[
+    #text(size: 0.75em)[
       姓名 #box(width: 5em, stroke: (bottom: .5pt)) #h(1.5em) 用时
       #box(width: 3em, stroke: (bottom: .5pt))
     ]

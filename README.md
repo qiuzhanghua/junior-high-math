@@ -3,7 +3,8 @@
 for my son, I have created this repository to help him with his middle school mathematics studies. The repository contains various resources, exercises, and explanations to aid in understanding key mathematical concepts.
 
 共 **37** 篇文档（不含模板 `template.typ`），共用根目录下的 `template.typ` 排版。
-本仓是统一模板的**大字版**：`.template.conf` 里 `TEXTSIZE=16pt`，正文字号比其余几仓大 4pt。
+排版与 [high-school-math](https://github.com/qiuzhanghua/high-school-math) 等几仓完全一致：同一份
+`typst-notes@v1.0.3` 模板，正文字号 12pt（`.template.conf` 未写 `TEXTSIZE`，用默认值）。
 
 ## 内容概览
 
@@ -27,7 +28,7 @@ for my son, I have created this repository to help him with his middle school ma
 - `./build 平方根`（或 `./build --only 平方根 --output dist`）
 - `./build.ps1 -Only 平方根`
 
-PDF 与源文件同目录（`.gitignore` 已忽略 `*.pdf`）。全量 37 篇实测共 168 页。
+PDF 与源文件同目录（`.gitignore` 已忽略 `*.pdf`）。全量 37 篇实测共 137 页。
 
 ## 模板同步
 
@@ -35,7 +36,7 @@ PDF 与源文件同目录（`.gitignore` 已忽略 `*.pdf`）。全量 37 篇实
 的 `lib.typ` 按本仓 `.template.conf` 生成，**请勿手工修改**。
 
 ```
-.template.conf        TAG（源仓版本）、EQNUM（公式编号）、TEXTSIZE=16pt（大字版）
+.template.conf        TAG（源仓版本）、EQNUM（公式编号）；TEXTSIZE 未写，用默认 12pt
 sync-template.sh      重新生成 / 校验（bash；Windows 用 sync-template.ps1）
 .github/workflows/template.yml   CI：与源逐字节比对 + 本地兜底检查
 ```
@@ -46,8 +47,9 @@ sync-template.sh      重新生成 / 校验（bash；Windows 用 sync-template.p
 ```
 
 文档内**不要**写 `#set text(font: ...)` / `#set page(...)` / `#set math.equation(...)`：
-字体列表、页面、公式编号都由模板统一提供，单字体覆盖会让中文失去 CJK 回退，
-也会让本仓的 16pt 大字策略失效。
+字体列表、页面、公式编号、正文字号都由模板统一提供，单字体覆盖会让中文失去 CJK 回退，
+也会绕开 `TEXTSIZE` 的统一设定。确实需要局部缩小的（练习卷的姓名栏、灰色提示行），
+用相对字号（`#text(size: 0.75em)`）而不是绝对 pt，这样改 `TEXTSIZE` 时会一起缩放。
 
 ## 依赖
 

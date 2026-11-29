@@ -28,14 +28,14 @@
   = 平移构造（平面几何）·练习卷
 
   #align(right)[
-    #text(size: 11pt)[
+    #text(size: 0.75em)[
       姓名 #box(width: 5em, stroke: (bottom: .5pt)) #h(1.5em) 用时
       #box(width: 3em, stroke: (bottom: .5pt))
     ]
   ]
   #v(-0.2em)
 
-  #text(size: 13pt, fill: rgb("#555555"))[
+  #text(size: 0.85em, fill: rgb("#555555"))[
     以下三题取自《平移构造（平面几何）》第四节，解答见该文件。三题的*第一步都是平移*——
     先想清楚"搬哪条线段、搬到哪个位置"，剩下的半程是角、全等或勾股。
   ]
