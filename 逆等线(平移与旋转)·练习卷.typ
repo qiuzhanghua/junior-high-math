@@ -60,6 +60,7 @@
     *1．* 如图，等边三角形 $A B C$ 的边长为 $6$，点 $M$、$N$ 分别在 $A B$ 和 $A C$ 上，
     且 $A M = C N$。
 
+    #set enum(numbering: "(1)")
     + 求 $M N$ 的最小值；
     + 求 $B N + C M$ 的最小值。
   ]
@@ -137,6 +138,51 @@
       content((5.88, -0.30), $C$, anchor: "north-west")
       content((3.1056, -0.30), $D$, anchor: "north")
       content((4.02, 1.90), $E$, anchor: "south-west")
+    })
+  ]
+
+  #answer-lines(12)
+
+  #pagebreak()
+
+  == 三、加权逆等线（比值为 $sqrt(2)$）
+
+  #problem-box[
+    *3．* （2025 新疆中考改编）如图，在 $triangle A B C$ 中，$angle B A C = 90 degree$，
+    $A B = A C = 2 sqrt(2)$，$D$ 为 $A B$ 的中点，点 $P$ 在 $B C$ 上，点 $Q$ 在 $A C$ 上，
+    且 $A Q = sqrt(2) B P$。求 $D P + Q P$ 的最小值。
+  ]
+
+  // 建系：B=(0,0)、C=(4,0)、A=(2,2)（∠A=90°、AB=AC=2√2 ⇒ BC=4），D=(1,1)。
+  // 设 BP=t，则 Q=(2+t, 2-t)：AQ=√2·t 且 Q 在 AC 上（t≤2 时落在段内）。
+  // 作图取 t=1.5，避开最优位置 t=4/3，别把答案画在题面上。
+  #v(0.6em)
+  #align(center)[
+    #cetz.canvas(length: 1.40cm, {
+      import cetz.draw: *
+      let A = (2, 2)
+      let B = (0, 0)
+      let C = (4, 0)
+      let D = (1, 1)
+      let P = (1.5, 0)
+      let Q = (3.5, 0.5)
+      // 直角三角形
+      line(A, B, C, close: true, stroke: (paint: rgb("#1f4e79"), thickness: 1.1pt))
+      // 所求的 DP + QP
+      line(D, P, stroke: (paint: rgb("#7f1d1d"), thickness: .9pt))
+      line(Q, P, stroke: (paint: rgb("#0f766e"), thickness: .9pt))
+      // ∠BAC = 90° 的直角符号
+      line((1.7879, 1.7879), (2.0000, 1.5757), (2.2121, 1.7879), stroke: .6pt)
+      // D 为 AB 中点：AD、DB 上的等长刻度
+      line((1.5849, 1.4151), (1.4151, 1.5849))
+      line((0.5849, 0.4151), (0.4151, 0.5849))
+      for p in (A, B, C, D, P, Q) { circle(p, radius: .08, fill: black) }
+      content((2, 2.34), $A$, anchor: "south")
+      content((-0.26, -0.26), $B$, anchor: "north-east")
+      content((4.26, -0.26), $C$, anchor: "north-west")
+      content((0.78, 1.30), $D$, anchor: "south-east")
+      content((1.50, -0.26), $P$, anchor: "north")
+      content((3.74, 0.70), $Q$, anchor: "south-west")
     })
   ]
 
