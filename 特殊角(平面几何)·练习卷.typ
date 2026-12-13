@@ -62,15 +62,7 @@
   ]
   #v(-0.2em)
 
-  #text(size: 0.85em, fill: rgb("#555555"))[
-    三题同一张图，都取自《特殊角（平面几何）》示例 8：
-    $angle A B C = 45 degree$、$angle A D C = 60 degree$、$D C = 2 D B$。
-    第一题求角，第二题把同一张图上的角与相似一次问清，第三题反过来给长度。
-    三题的入口都是同一条辅助线：*作高，把 $45 degree$ 与 $60 degree$ 请进直角三角形*。
-    第三题要用第二题的结论，建议按顺序做。完整证明见该文件示例 8 与注 8。
-  ]
-
-  == 一、典型题：只给角与倍数，求一个角
+  == 典型题：只给角与倍数，求一个角
 
   #problem-box[
     *1．* 如图，在 $triangle A B C$ 中，$angle A B C = 45 degree$，$D$ 是边 $B C$ 上一点，
@@ -86,7 +78,7 @@
   #pagebreak()
 
 
-  == 二、变式一：把同一张图问到底
+  == 变式一：把同一张图问到底
 
   #problem-box[
     *2．* 条件同第 1 题。求 $angle B A D$、$angle D A C$、$angle B A C$ 的度数，并证明
@@ -102,7 +94,7 @@
   #pagebreak()
 
 
-  == 三、变式二：反过来给一条长度
+  == 变式二：反过来给一条长度
 
   #problem-box[
     *3．* 条件同第 1 题（$angle A B C = 45 degree$，$D C = 2 D B$，$angle A D C = 60 degree$），
@@ -147,7 +139,9 @@
 
   再由 $angle A C B = 75 degree$ 得
 
-  $ angle D A C = 180 degree - 60 degree - 75 degree = 45 degree, quad angle B A C = 180 degree - 45 degree - 75 degree = 60 degree. $
+  $
+    angle D A C = 180 degree - 60 degree - 75 degree = 45 degree, quad angle B A C = 180 degree - 45 degree - 75 degree = 60 degree.
+  $
 
   于是 $triangle A D C$ 与 $triangle B A C$ 中
   $angle A D C = angle B A C = 60 degree$、$angle A C D = angle B C A = 75 degree$、
