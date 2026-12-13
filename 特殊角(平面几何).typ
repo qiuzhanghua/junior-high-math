@@ -505,99 +505,102 @@
     #figure(
       cetz.canvas(length: 1.15cm, {
         import cetz.draw: *
+        // 取 DB = 1：B=(0,0)、D=(1,0)、C=(3,0)，A 在射线 BA（45°）与射线 DA（60°）上
         let B = (0, 0)
         let D = (1, 0)
-        let Z = (2, 0)
         let C = (3, 0)
         let hh = (3 + calc.sqrt(3)) / 2
         let A = (hh, hh)
-        let W = (1.5, calc.sqrt(3) / 2)
-        // 三角形与 AD
+        // E：C 到直线 AD 的垂足（= 在 AD 上使 DE = DB 的那个点）
+        let E = (1.5, calc.sqrt(3) / 2)
+        // 三角形、AD
         line(B, C, stroke: (paint: rgb("#1f4e79"), thickness: 1pt))
         line(A, B, stroke: (paint: rgb("#1f4e79"), thickness: 1pt))
         line(A, C, stroke: (paint: rgb("#1f4e79"), thickness: 1pt))
         line(A, D, stroke: (paint: rgb("#1f4e79"), thickness: .9pt))
-        // 辅助线 WC、WZ
-        line(W, C, stroke: (paint: rgb("#b35c00"), thickness: .8pt, dash: "dashed"))
-        line(W, Z, stroke: (paint: rgb("#b35c00"), thickness: .8pt, dash: "dashed"))
-        circle(W, radius: .06, fill: black)
-        circle(Z, radius: .06, fill: black)
+        // 辅助线 CE（虚线，垂线）与 BE（实线）
+        line(E, C, stroke: (paint: rgb("#b35c00"), thickness: .8pt, dash: "dashed"))
+        line(B, E, stroke: (paint: rgb("#b35c00"), thickness: .9pt))
+        // E 处的直角标记
+        line((1.58, 1.005), (1.719, 0.925), (1.639, 0.786), stroke: .5pt)
+        // B 处 45° 与 D 处 60° 的角弧
+        let angs = range(0, 46).filter(v => calc.rem(v, 3) == 0)
+        line(..angs.map(a => (0.5 * calc.cos(a * calc.pi / 180), 0.5 * calc.sin(a * calc.pi / 180))), stroke: .5pt)
+        line(..angs.map(a => (1 + 0.45 * calc.cos(a * calc.pi / 180), 0.45 * calc.sin(a * calc.pi / 180))), stroke: .5pt)
+        circle(E, radius: .06, fill: black)
         content((-0.3, -0.34), $B$)
         content((3.3, -0.34), $C$)
         content((0.92, -0.42), $D$)
-        content((2.0, -0.42), $Z$)
         content((hh + 0.12, hh + 0.26), $A$)
-        content((1.18, 1.06), $W$)
-        content((0.5, 0.3), text(size: .8em)[$45 degree$])
-        content((1.45, 0.25), text(size: .8em)[$60 degree$])
+        content((1.1, 1.05), $E$)
+        content((0.44, 0.76), text(size: .8em)[$45 degree$])
+        content((1.68, 0.36), text(size: .8em)[$60 degree$])
       }),
       placement: none,
-      caption: [在线段 $A D$ 上取 $W$ 使 $D W = D B$，取 $D C$ 的中点 $Z$；虚线 $W C$、$W Z$ 是辅助线],
+      caption: [作 $C E perp A D$ 于 $E$，连接 $B E$；$D E = D B$，$triangle A E C$ 是等腰直角三角形],
     )
   ]
 
   #proof[
-    *第一步：先抠出那个 $15 degree$。* 因为 $B$、$D$、$C$ 共线，$angle A D C = 60 degree$，所以
+    *第一步：过 $C$ 作 $A D$ 的垂线，垂足叫 $E$。* 这一步是全题的枢纽：垂足 $E$ 同时给出"一个等腰"和"一个直角"。在直角 $triangle D E C$ 中，$E$ 在直线 $A D$ 上，故
 
-    $ angle A D B = 180 degree - 60 degree = 120 degree, $
+    $ angle E D C = angle A D C = 60 degree, $
 
-    在 $triangle A B D$ 中
+    于是
 
-    $ angle B A D = 180 degree - 45 degree - 120 degree = 15 degree. $
+    $ D E = D C cos 60 degree = 1/2 D C. $
 
-    这正是模型四的开场：$15 degree$ 是 $60 degree$ 与 $45 degree$ 之差，下一步要把它变成等腰三角形的底角。
+    把题设 $D C = 2 D B$ 代进来，恰好
 
-    *第二步：在 $A D$ 上取 $W$，使 $D W = D B$。* 由于 $angle A D B = 120 degree$ 是 $triangle A B D$ 中最大的角，$A D$ 是最长边，$A D > D B = D W$，所以 $W$ 落在线段 $A D$ 内部。在 $triangle B D W$ 中 $D B = D W$，而
+    $ D E = D B, quad E C = D C sin 60 degree = sqrt(3) D B. $
 
-    $ angle B D W = angle A D B = 120 degree, $
+    *第二步：$angle D E B = angle D B E = 30 degree$。* 因为 $B$、$D$、$C$ 共线且 $angle A D C = 60 degree$，
 
-    故底角 $angle D W B = angle D B W = 30 degree$；等腰三角形被底边上的高分成两个 $30 degree$ 的直角三角形，$30 degree$ 角的邻边是斜边的 $sqrt(3) / 2$ 倍，所以
+    $ angle B D E = 180 degree - 60 degree = 120 degree. $
 
-    $ 1/2 B W = (sqrt(3) / 2) D B, quad "即" quad B W = sqrt(3) D B. $
+    在 $triangle E D B$ 中 $D E = D B$，顶角 $angle B D E = 120 degree$，故两个底角各为
 
-    *第三步：$A W = B W$。* 因为 $W$ 在线段 $A D$ 内部，射线 $W A$ 与 $W D$ 方向相反，故
+    $ angle D E B = angle D B E = (180 degree - 120 degree) / 2 = 30 degree, $
 
-    $ angle A W B = 180 degree - angle D W B = 180 degree - 30 degree = 150 degree. $
+    这是"顶角 $120 degree$ 的等腰三角形"，底边是腰的 $sqrt(3)$ 倍：
 
-    又 $angle W A B = angle D A B = 15 degree$，于是
+    $ B E = sqrt(3) D B. $
 
-    $ angle A B W = 180 degree - 150 degree - 15 degree = 15 degree = angle W A B, $
+    *第三步：$A E = B E$。* $angle B D E = 120 degree$ 是 $triangle A B D$ 中最大的角，$A D$ 是最长边，而 $D E = D B < A D$，故 $E$ 落在线段 $A D$ 内部。于是 $angle E A B = angle D A B$，且由 $angle A D B = 120 degree$、$angle A B D = 45 degree$ 得
+
+    $ angle E A B = angle D A B = 180 degree - 120 degree - 45 degree = 15 degree. $
+
+    又 $E$ 在线段 $A D$ 上，射线 $E A$ 与 $E D$ 方向相反，故
+
+    $ angle A E B = 180 degree - angle D E B = 180 degree - 30 degree = 150 degree, $
+
+    $ angle E B A = 180 degree - 150 degree - 15 degree = 15 degree = angle E A B, $
 
     等角对等边，
 
-    $ A W = B W = sqrt(3) D B. $
+    $ A E = B E = sqrt(3) D B. $
 
-    *第四步：把 $2$ 倍关系变成中点，再造出直角。* 取 $D C$ 的中点 $Z$，则
+    *第四步：$triangle E B C$ 的两个底角都是 $30 degree$。* 因为 $D$ 在 $B$、$C$ 之间，射线 $B D$ 就是射线 $B C$，故
 
-    $ D Z = Z C = 1/2 D C = D B = D W. $
+    $ angle E B C = angle D B E = 30 degree. $
 
-    因为 $Z$ 在线段 $D C$ 上，$angle W D Z = angle A D C = 60 degree$，所以 $triangle D W Z$ 有一个 $60 degree$ 的角且两边相等，它是等边三角形，
+    而第一步已经算出 $E C = sqrt(3) D B = B E$，$triangle E B C$ 是等腰三角形，等边对等角，
 
-    $ W Z = D W = D Z. $
+    $ angle E C B = angle E B C = 30 degree. $
 
-    于是 $W Z = Z C$，即 $W Z$ 是 $triangle D W C$ 中 $D C$ 边上的中线且等于 $D C$ 的一半，故 $triangle D W C$ 是直角三角形，
+    （自检：$angle B E C = 180 degree - 30 degree - 30 degree = 120 degree$，而 $angle D E C = 90 degree$、$angle D E B = 30 degree$，$30 degree + 90 degree = 120 degree$，两处对得上。）
 
-    $ angle D W C = 90 degree, quad "且" quad W C = sqrt(D C^2 - D W^2) = sqrt(4 D B^2 - D B^2) = sqrt(3) D B. $
+    *第五步：$triangle A E C$ 是等腰直角三角形。* 由作图 $C E perp A D$，而 $A$、$E$、$D$ 共线，故 $angle A E C = 90 degree$；由第三步与第一步
 
-    另一头，$triangle Z W C$ 中 $Z W = Z C$ 是等腰三角形，而顶角
+    $ A E = sqrt(3) D B = E C, $
 
-    $ angle W Z C = 180 degree - angle D Z W = 180 degree - 60 degree = 120 degree, $
+    两条直角边相等，所以 $triangle A E C$ 是等腰直角三角形，
 
-    所以底角 $angle W C Z = 30 degree$，即
+    $ angle A C E = 45 degree. $
 
-    $ angle W C D = 30 degree. $
+    *第六步：合成。* 射线 $C E$ 落在 $angle A C B$ 内部（$E$ 在 $A$、$D$ 之间），于是
 
-    *第五步：等腰直角三角形。* 由 $angle D W C = 90 degree$ 得 $W C perp W D$，而 $A$、$W$、$D$ 共线，故 $W C perp W A$，$triangle A W C$ 是直角三角形；再由第三步与第四步
-
-    $ A W = sqrt(3) D B = W C, $
-
-    两条直角边相等，所以 $triangle A W C$ 是等腰直角三角形，
-
-    $ angle A C W = 45 degree. $
-
-    *第六步：合成。* $W$ 在线段 $A D$ 内部，射线 $C W$ 落在 $angle A C D$ 内部，于是
-
-    $ angle A C D = angle A C W + angle W C D = 45 degree + 30 degree = 75 degree. $
+    $ angle C = angle A C E + angle E C B = 45 degree + 30 degree = 75 degree. $
 
     答：$angle C = 75 degree$。
   ]
@@ -618,7 +621,19 @@
     $ triangle A D C tilde.rev triangle B A C, $
 
     比值为 $sqrt(6) / 3$，由此 $A C^2 = D C dot B C = 2 dot 3 = 6$，与上面算出的 $A C = sqrt(6)$ 吻合。这条相似不是巧合：$D$ 是把 $B C$ 按 $1 : 2$ 分开的点，而 $A C$ 恰好是 $B C$ 与 $D C$ 的比例中项。
+  ]
 
-    做法回顾：$60 degree$ 与 $45 degree$ 先给出 $15 degree$（外角），$15 degree$ 加一次"取等长点"就换来等腰（$A W = B W$），"$2$ 倍关系"取中点就换来等边（$triangle D W Z$）、再由中线等于半边得到直角；最后两条等长的直角边合成 $45 degree$。*$15 degree$ 进、$45 degree$ 与 $30 degree$ 出*——这就是模型四在求角题里的样子（模型四的示例是求边长，套路完全相同）。
+  #remark(title: "一箭三雕的辅助线，与两处易错")[
+    全题只作了一条线 $C E perp A D$，垂足 $E$ 一个人干了三件事，缺一件都不成：
+
+    - *把 $2$ 倍关系一次用完。* $angle E D C = 60 degree$ 让 $D E = 1/2 D C$，配合 $D C = 2 D B$ 直接得到 $D E = D B$——不用再单独"取一点使两段相等"，那个点就是垂足；
+    - *顺手送来直角。* $angle A E C = 90 degree$ 是作图自带的，所以后面只要凑出 $A E = E C$，等腰直角三角形就成立；
+    - *给出 $E C$ 的长度。* 同一个 $60 degree$ 的直角三角形里 $E C = sqrt(3) D B$，与第二步的 $B E = sqrt(3) D B$ 相同，于是 $triangle E B C$ 等腰、$angle E C B = 30 degree$ 全都有了着落。
+
+    如果拿"在 $A D$ 上取一点使 $D E = D B$、再取 $D C$ 中点"的旧路线来做，那个点其实就是这条垂线的垂足（因为它同时满足 $D E = 1/2 D C = D B$），而"中线等于半边得直角"也无非是在补证 $angle D E C = 90 degree$——本来就是垂足的定义。*先问"哪里该出现直角"，再问"直角落在哪条边上"，比先猜等长点更省事。*
+
+    两处容易写错的地方：一是 $120 degree$ 与 $30 degree$ 别放错位置——$angle B D E = 180 degree - 60 degree = 120 degree$ 是 $triangle E D B$ 的*顶角*，$30 degree$ 是它的两个*底角* $angle D E B$、$angle D B E$；写成"$angle B D E = 30 degree$"，后面 $angle A E B = 180 degree - 30 degree$ 那步就全塌了。二是 $E$ 必须在线段 $A D$ 内部，否则 $angle E A B$ 不等于 $angle D A B$、$angle A E C$ 也不是 $angle A D C$ 那样的直角——本题靠 $angle B D E = 120 degree$ 是 $triangle A B D$ 的最大角、$A D$ 是最长边来保证这一点（$D E = D B < A D$）。若把题设换成 $D C = D B$（$D$ 是中点），$D E = 1/2 D C$ 就与 $D B$ 不等，整条链子从第一步断掉。
+
+    做法回顾：*垂足定三角* —— $D E = 1/2 D C = D B$（用掉倍数）→ 顶角 $120 degree$ 的等腰三角形给出 $angle D E B = 30 degree$ 与 $B E = sqrt(3) D B$ → 外角 $150 degree$ 配 $15 degree$ 得 $A E = B E$ → 同长的 $B E = E C$ 给出 $angle E C B = 30 degree$ → $A E = E C$ 加直角给出 $angle A E C = 45 degree$。最后 $45 degree + 30 degree = 75 degree$。这正是模型四"$15 degree$ 进、$45 degree$ 与 $30 degree$ 出"的样子，只是入口换成了作垂线，比先猜等长点更自然。
   ]
 ]
